@@ -14,7 +14,7 @@
 | [Giráldez Álvarez, Pablo](https://github.eii.us.es/pabgiralv) | [10] |
 
 ## Enlaces de interés:
-* [repositorio de código][(https://github.com/loquesea)](https://github.com/Decide-Part-Utrera/decide-part-utrera-2.git) 
+* [repositorio de código][(https://github.com/Decide-Part-Utrera/decide-part-utrera-2.git)] 
 * [sistema desplegado](por realizar) 
 
 
