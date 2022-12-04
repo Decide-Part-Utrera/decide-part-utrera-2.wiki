@@ -7,14 +7,15 @@
 
 | Miembro | Implicación |
 | ------------- | ------------- |
-| [Monedero Martín, Alberto](https://github.eii.us.es/albmonmar3) | [10] |
-| [Pérez Rodríguez, José](https://github.eii.us.es/josperrod9) | [10] |
-| [Benítez Oliva, Pablo](https://github.eii.us.es/pabbenoli) | [10] |
-| [Montagut Osuna, Andreu](https://github.eii.us.es/andmonosu) | [10] |
-| [Giráldez Álvarez, Pablo](https://github.eii.us.es/pabgiralv) | [10] |
+| [Monedero Martín, Alberto](https://github.com/albertjcuac) | [10] |
+| [Pérez Rodríguez, José](https://github.com/josperrod9) | [10] |
+| [Benítez Oliva, Pablo](https://github.com/Bamtop) | [10] |
+| [Montagut Osuna, Andreu](https://github.com/andmonosu) | [10] |
+| [Giráldez Álvarez, Pablo](https://github.com/Pabgiralv) | [10] |
+| [Rey Carmona, Mario](https://github.com/mariorey) | [10] |
 
 ## Enlaces de interés:
-* [repositorio de código][(https://github.com/Decide-Part-Utrera/decide-part-utrera-2.git)] 
+* [repositorio de código](https://github.com/Decide-Part-Utrera/decide-part-utrera-2.git)
 * [sistema desplegado](por realizar) 
 
 
