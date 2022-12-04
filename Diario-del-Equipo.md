@@ -16,7 +16,7 @@ decide-part-utrera-2
 * Total de reuniones presenciales: 3
 * Total de reuniones virtuales: 5
 * Total de tiempo empleado en reuniones presenciales: 2 h
-* Total de tiempo empleado en reuniones virtuales: 7 h
+* Total de tiempo empleado en reuniones virtuales: 6,5 h
 
 # Actas de acuerdos de las reuniones en las que se tomaron decisiones importantes
 ## ACTA 2022-01
