@@ -22,9 +22,13 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve 
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve 
-[Apellidos, nombre](https://github.com/nombredeusuariodegithub) | HH | XX | YY | ZZ | II | Descripción breve 
+[Montagut Osuna, Andreu](https://github.com/andmonosu) | 55 | XX | YY | ZZ | II | Descripción breve 
+[Monedero Martín, Alberto](https://github.com/albertjcuac) | 54 | XX | YY | ZZ | II | Descripción breve 
+[Pérez Rodríguez, José](https://github.com/josperrod9) | 58 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
+[Benítez Oliva, Pablo](https://github.com/Bamtop) | 52 | XX | YY | ZZ | II | Descripción breve 
+[Rey Carmona, Mario](https://github.com/mariorey) | 54 | XX | YY | ZZ | II | Descripción breve 
+[Giráldez Álvarez, Pablo](https://github.com/pabgiralv) | 52 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
+
 **TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
@@ -37,21 +41,177 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
 
 ### Integración con otros equipos
 Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
+* [decide-part-utrera-1](https://github.com/Decide-Part-Utrera/decide-part-utrera-1): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Visualización. 
+* [decide-part-utrera-2](https://github.com/Decide-Part-Utrera/decide-part-utrera-2): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Censo. 
+* [decide-part-utrera-3](https://github.com/Decide-Part-Utrera/decide-part-utrera-3): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Post-procesado. 
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
-Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. Contendrá, al menos la siguiente información: 
+Se han realizado los siguientes incrementos de funcionalidades en el módulo de Censo:
+  **Exportación de Censo:** Se ha desarrollado una nueva funcionalidad que permite realizar exportaciones completas de censos o censos filtrados por diferentes parametros.Esto nos permite obtener en un archivo datos relevantes de los censos existentes, además de permitir diferente tipos de formatos para realizar la exportación.Esta funcionalidad fue abordada por los compañeros Alberto Monedero Martín y Pablo Benítez Oliva.
+  **Reutilización de Censo:** Se ha desarrollado una nueva funcionalidad que permite usar de nuevo el censo de una votación en otra. Esta funcionalidad fue abordada por los compañeros Alberto Monedero Martín y Pablo Benítez Oliva.
+  Front-end de administración 
+  **Importación de censo mediante archivo Excel:** se ha implementado un sistema para poder importar nuevos censos en la aplicación. La importación se debe realizar usando un archivo en formato .xlsx, el cual puede contener uno o varios censos. El archivo de tiene que seguir un formato que viene explicado en la página para subir el archivo. Para que se pueda añadir un censo nuevo, el votante y la votación correspondiente, tienen que existir previamente. Tanto la funcionalidad como las pruebas han sido desarrolladas por José Rodríguez y Pablo Giráldez.
+  **Importación de censo mediante LDAP:** se ha desarrollado también un sistema para importar usando el protocolo LDAP. Dicha funcionalidad cuenta con su propia página, en la que habría que elegir la votación deseada y especificar los datos correctos del servidor LDAP. Tanto la funcionalidad como las pruebas han sido desarrolladas por José Rodríguez y Pablo Giráldez.
+  **Front-end de administración de censo:** en este incremento funcional, se ha implementado un front-end desde el cual podemos ver todos las entidades censo de la aplicación. Además se han creado dos vistas adicionales, la primera nos permite ver un listado de todas las votaciones y nos proporciona información acerca de su estado (en progreso o finalizada), la otra vista nos permite ver todos los usuarios que tienen permitido votar en una votación (vista de detalles de una votación). También, en la última vista nos podemos encontrar una serie de botones que nos permiten acceder a las funcionalidades mencionadas anteriormente y dos botones que nos van a permitir añadir votantes a una votación o eliminar votantes de la votación. Por último, se ha implementado una vista desde la que se nos permite registrarnos y otra vista que nos permite iniciar sesión si ya tenemos una cuenta creada en la aplicación, si deseamos entrar a las vistas que se han implementado o a las visas de las demás funcionalidades, podemos acceder a ellas a través de la barra de navegación que podemos encontrar en la parte superior de la página web. Este incremento funcional ha sido desarrollado por Andreu Montagut Osuna y Mario Rey Carmona. 
 
-### Descripción del sistema (1.500 palabras aproximadamente)
-Se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+
+## Descripción del sistema (1.500 palabras aproximadamente)
+En el Decide base que se nos proporciona se han realizado varios incrementos funcionales por parte de los componentes del grupo de trabajo Decide-Part-Utrera-2 que se describirán a continuación:
+
+### Exportación de censo en varios formatos:
+Para explicar la implementación de este incremento funcional lo dividiremos en dos partes, una primera en la que se realizó la exportación de censo mediante el panel de administración de Django y una segunda parte en la que se realizò la exportación de censo mediante URL y usando interfaces tambien desarrolladas por el equipo para que se realizara la exportación de manera mucho mas natural, facil e intuitiva.
+Para realizar esta iteración funcional, se ha utilizado la librería para Django django-import-export. Algo importante que tener en cuenta, que nos pasó al usar esta libreria es que si instalas esta librería con la ultima version puede ser que te modifique las versiones de otras librerias o dependencias del proyecto como por ejemplo "tablib". En nuestro caso para que nos funcionara todo correctamente usamos la version 2.0.1 de la versión de django-import-export.
+
+Primera parte:
+  Exportación de Censo en Panel de Administración.
+  Lo primero que se realizo fue una nueva clase llamada CensusResource que se encuentra en el archivod e admin.py, que es una clase requerida por la libreria de import-export que se necesita para poder realizar cualquier operación de importación o de exportación de datos. Tras esto, en la clase de CensusAdmin se modificó los parametros de entrada añadiendo un nuevo parametro llamado ImportExportModelAdmin que simplemente funciona como una extensión del modelo de administrador de Django base y dentro de esta clase se añadio un nuevo atributo, "resource_class" que contiene la clase de CensusResource comentada anteriormente.
+  Simplemente con estas modificaciones en el codigo al ir al panel de administración de Django pulsar dentro de la clase Census y dentro de esta en Census, arriba a la derecha te aparecerá un botón que te redirige a una nueva página en la que te permite importar/exportar eligiendo el formato deseado, destacando algunos como (csv,json,xls).
+
+Segunda parte:
+Para la exportación del censo, se han implementado 3 funcionalidades distintas, a las cuales se puede acceder, bien mediante la url, enviando los parámetos necesarios para su funcionamiento por la misma, o bien mediante una interfaz.El desarrollo de esta funciones se encuentran en el archivo view.py del modulo de censo. Las funcionalidades son las siguientes:
+
+  Exportación de todos los censos (export(request,format)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos de la aplicación. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/export/<format>/".
+  Un ejemplo del uso de esta funcionalidad mediante url sería: "census/export/csv" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .csv con el nombre de census completo.
+  
+  Exportación de todos los censos de un votante (exportByVoter(request, format, voter_id)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos en los que aparece un votante concreto. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoter/<int:voter_id>/<format>/".
+  Un ejemplo del uso de esta funcionalidad mediante url sería: "census/exportbyVoter/1/xls" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .xls (excel) con el nombre de census que contiene los censos filtrados por el votante 1.
+  
+  Exportación de todos los censos de una votación (exportByVoting(request, format, voting_id)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos pertenecientes a una votación concreta. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoting/<int:voting_id>/<format>/".
+   Un ejemplo del uso de esta funcionalidad mediante url sería: "census/exportbyVoting/1/json" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .json con el nombre de census que contiene los censos filtrados por la votación 1.
+  
+  Todas las funcionalidades también pueden utilizarse a través de la interfaz de la aplicación, y los botones para acceder a ellas se encuentran en la barra de navegación de la página de votaciones (se puede acceder mediante la URL "census/voting").
+  
+
+ 
+### Reutilización censo:
+
+Esta funcionalidad, nos permite seleccionar una votación con censo y una votación nueva que todavía no tenga censo, para reutilizar el censo de la primera en la segunda, lo cual agiliza la realización de votaciones cuyos votantes coincidan.
+Para la reutilización del censo, al igual que en la exportación, se puede acceder de dos maneras posibles:
+  Uso por URL: Para utilizar esta funcionalidad a través de la url, se debe utilizar: "reuse/<int:old_voting>/<int:new_voting>/"
+  Por ejemplo, "reuse/1/2/", reutilizaría el censo de la votación con id 1 para la votación con id 2. Si el resultado de la petición es positiva, te aparecera en pantalla una frase indicando el exito de la petición.
+  
+  Mediante interfaz: Para poder usar esta funcionalidad mediante interfaz deberás ir a la url "census/voting" y en la barra de navegación que se encuentra en la parte superior encontrara un apartado que pone "Reutilización de Censo", tras pulsar, te redirige a una interfaz en la que seleccionando la id de una votación (votación antigua) que contiene votantes y una nueva votación que no contiene votantes, usará los votantes de la "votación antigua" para crear el censo de la "votación nueva".
+
+
+
+
+
+
+### Importación de Censo mediante LDAP
+Para poder llevar a cabo la funcionalidad de importar mediante LDAP, se han creado dos métodos en la clase llamada ldapFunctions.py. A continuación se explican ambos métodos:
+ * **ldapConnection:** este método sirve para establecer la conexión con el servidor LDAP, para ello recibe 3 parámetros: la URL del servidor LDAP que contiene al puerto en uso, el nombre de usuario del servidor LDAP y la contraseña de este.
+ * **ldapGroups:** este método utilizará el método creado anteriormente para realizar la conexión con el servidor LDAP y sirve para acceder a la rama correspondiente del LDAP para obtener todos los usuarios que están dentro de la rama especificada. Este método contiene los tres mismos parámetros que el método anterior y otro parámetro que es la rama o branch sobre la que se van a buscar usuarios. 
+
+Para poder acceder a esta funcionalidad, se hará mediante un formulario contenido en la clase forms.py, el cual contendrá todos los parámetros descritos previamente. Para ello existe un archivo HTML en la carpeta 'templates', en el que se contiene esta vista y que está también contenido en la clase urls.py.  
+
+Dentro de views.py tenemos el método 'importCensusFromLdapVotacion' que nos permite validar estos datos y manejar cualquier posible excepción que se pueda producir. Lo primero es comprobar que el usuario logueado es staff y que se hace un POST, en caso contrario, se redirije al formulario para que se rellenen los datos. A continuación se comprueban los datos que se han introducido en el formulario y se comprueban que los usuarios de la rama existen, en caso contrario o de que haya algún problema con los datos introducidos, se maneja la excepción. 
+También se comprueba si los usuarios de la rama, ya están contenidos en dicha votación, en cuyo caso, se maneja esta excepción y se informa de que dicho usuario ya pertenece a la votación.
+
+En esta funcionalidad, es necesario que los miembros cuyo censo se quiera importar, existan previamente en el sistema. Para poder comprobar este sistema, habría que introducir los siguientes datos:
+ * URL del servidor LDAP: ldap.forumsys.com:389
+ * Nombre de usuario del servidor LDAP: cn=read-only-admin,dc=example,dc=com
+ * Rama del servidor LDAP: ou=mathematicians,dc=example,dc=com
+ * Contraseña del usuario: password
+
+
+### Importación de Censo mediante Excel
+  Esta funcionalidad consiste en poder importar uno o varios censos mediante un archivo en formato xlsx. En la misma página para importar desde Excel, se dan instrucciones sobre el formato que debe seguir este mismo archivo. Este archivo tiene que estar estructurado en dos columnas, la primera debe ser el voting_id y la segunda debe ser el voter_id. Para que este método funcione correctamente, tanto votación como votante deben existir previamente. 
+
+  Para esta funcionalidad se utilizan dos métodos contenidos en la clase views.py, el primero, llamado 'importar()', para realizar la importación y el segundo, llamado 'validate_dataset()' para comprobar que el archivo Excel subido tiene la estructura necesaria y que los votantes y las votaciones existen previamente en la base de datos.
+
+  El método importar(), lo primero que hace es comprobar el usuario logueado es staff y luego comprobar que se hace un POST, en caso contrario devuelve al formulario nuevamente. Dentro del método se manejan varias excepciones y se hace uso del método validate_dataset() para ver si el archivo cumple con la estructura necesaria, en caso contrario, devuelve un mensaje de error.
+
+
+
+
+### Front-end de administración de censo
+Se han implementado diferentes vistas que se pueden usar tanto como administrado y como usuario, aunque hay ciertas funcionalidades de las vistas a las que solo puedes acceder si tienes permisos de administrador. Para la implementación de las vistas se han creado vistas en el archivo views.py, añadido las urls de las vistas al archivo urls.py y por último se han creado templates en formato html, las cuales han sido estilizados haciendo uso de bootstrap. A continuación se van a enumerar las diferentes vistas que se han creado y se van a indicar para que sirve cada una de ellas:
+  * **ShowAll:** en esta vista se puede visualizar una tabla en la que van a aparecer todos los censos que se han creado en la aplicación, junto con las IDs de los votantes y las votaciones que relaciona el censo, además si posees permisos de administrador vas a poder eliminar el censo que desees pulsando en el botón *Delete* que aparece en la columna Actions de la tabla.
+  
+  * **showVotings:** en esta vista podemos visualizar todas las votaciones que existen en nuestra aplicación. Además podemos observar el estado de la votación, es decir, en caso de que ya se haya finalizado nos indicará la fecha de incio de la votación y la de finalización y en caso contrario, nos indicará que la votación está en progreso. También desde esta vista podemos acceder a las vistas detalladas de cada votación.
+
+  * **votersInVoting:** esta vista nos proporciona una vesta detallada de una votación, indicandonos todos los votantes que pueden votar en dicha votación. Además se puede exportar el censo en formato JSON, CSV y XLSX. Por último, si has iniciado sesión con un usuario que posee permisos de administrador tendrás dos funciones adicionales, una con la que vas a poder añadir un votante a la votación y otra la cual te permitirá eliminar un votante del censo de una votación.
+  
+  * **createCensus:** esta vista nos mostrará un desplegable con todos los usuarios registrados en la aplicación y te permitirá añadir un votante al censo de la votación que poseea la misma ID que la proporcionada como parámetro. En caso de que el usuario que se haya indicado no exista dentro del censo de la votación se añadirá y en caso contrario, la aplicación nos mostrará un mensaje de error que nos indicará que el usuario que se ha intentado añadir ya forma parte del censo de una votación.
+
+  * **deleteVoter:** por último, esta vista nos eliminará un votante del censo de una votación, para ello se le pasa como parámetro el ID del votante que se desea eliminar y la ID de la votación de la que se desea eliminar al votante. Una vez se haya eliminado el votante de una votación, nos redirigira a la pagina de detalle de la votación.
+
+  * **login:** En esta vista se implementa el servicio de identificación de usuarios. Para lograr esto, hemos reutilizado una de las vistas que ya implementa Django realizando ligeras modificaciones para adaptarlo a nuestro caso. Si el usuario existe en nuestra base de datos y sus credenciales son correctos accederá a su cuenta, pudiendo hacer uso de aquellas funcionalidades para las que posea permisos. En el caso de que el usuario que se introduzca no exista o sus credenciales sean incorrectas mostrará un mensaje de error.
+
+  * **logout:** en esta vista se utiliza una de las vistas que ya implementa Django llamada Logout permitiendo dejar de estar autenticados en el sistema siempre y cuando hayamos iniciado sesión previamente.
+
+  * **register:** en esta vista se impelmenta el servicio de creación de nuevo usuario en base de datos. Para llevarlo a cabo ha sido necesaria crear una vista que mostrara un formulario que hemos definido en la clase forms.py cuando se accediera a la URI /register. Este formulario consta de 4 campos de información que corresponden a nombre de usuario, email y contraseñas, que deberán ser recogidos por nuestra aplicación cuando este formuario sea enviado para crear el usuario correspondiente en base de datos. Nuestro formulario incluye restricciones genéricas como correcto formato de email, contraseña con mínimo número de caracteres, entre otros. En el caso de que una de estas restricciones se active no se creará el usuario.
+  
+  
 
 ### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. Los detalles de cómo hacer el cambio vendrán en el apartado correspondiente. 
+Para la realización de nuestro proyecto, se tomó la decisión de realizar una integración junto a 2 grupos más, optando por un proyecto part y creando una organización dentro de la herramienta **GitHub** para controlar de una manera más precisa todo el desarrollo.
+
+En cuanto a la estructura tomada en el desarrollo por la organización, consiste en un fork principal del repositorio de decide y a su vez otros 3 forks a partir de este que corresponde a los distintos repositorios de trabajo de cada grupo. Por otra parte en cuanto a la comunicación entre los distintos grupos y sus propios integrantes se ha usado la aplicación **Discord**.
+
+Desde un primer momento se dejó claro en los distintos grupos que la estructura de commits y protocolos de comunicación debían de ser lo más similar a lo explicados durante las clases de teoría y el temario de la asignatura puesto que llegamos a la conclusión de que era la forma más eficaz de continuar hacia delante con el desarrollo. 
+
+Para cualquier cambio realizado dentro de la aplicación, dependiendo del tipo que fuera, lo primero en realizar era su respectiva tarea y su etiqueta en GitHub, donde se asignaba a los distintos miembros, su Milestone correspondiente y su rama desde la que trabajar, tras esto pasabamos al tablero Kanban donde ibamos modificando su estado en función del trabajo que se estuviera realizando sobre dicha tarea. Una vez dicha tarea se realizara, los nuevos cambios eran subidos a la rama develop y la tarea pasaba a fase de revisión donde se revisaba que todo lo que se hubiera realizado para comprobar si la funcionalidad creada tuviera fallos o no. En el caso de que se tuvieran fallos, se creaba su respectiva issue etiquetándola como bug y dependiendo del impacto se solucionaba el fallo dentro de la rama bugfix o se creaba su respectiva rama para solucionarla en el caso de que fuera una incidencia más grande. Una vez solucionado los fallos de la incidencia en el caso que los hubiera la tarea se marcaba como Done en el tablero y se cerraba la issue. 
+
+Para la documentación de cada subgrupo contamos con una página en el apartado Wiki del repositorio común, en el que cada subgrupo debe completar los diferentes apartados referentes al subsistema a desarrollar junto con sus procesos y configuraciones. En estos apartados se debe incluir: las funcionalidades en detalle, la coordinación del trabajo en grupo, la colaboración y comunicación con el resto de subgrupos. Además, se incluirá un diario de grupo y una descripción del sistema.
+
+A parte de las herramientas mencionadas anteriormente se han empleado algunas otras para añadir un seguimiento más exhaustivo del proyecto, siendo estas herramientas comunes para todos los subgrupos del sistema. Estas herramientas son las siguientes:
+
+**Clockify:** Con esta herramienta hemos realizado una medición del tiempo dedicado para cada una de las tareas, además de tener una visión estadística del incremento de funcionalidades semanales junto con el tiempo dedicado a cada tarea. Gracias a esto, también podíamos revisar que el reparto de tareas fuera equilibrado viendo que la cantidad de horas de cada miembro del grupo avanzaba de forma similar. También obtenemos el máximo de horas invertido en el proyecto por cada miembro por medio de estaa esta herramienta.
+
+**Codacy:** esta herramienta nos permite analizar la calidad de nuestro código y del cumplimiento de buenas prácticas a la hora de realizar el desarrollo. Gracias a esto evitamos errores probocados por bad smells o malas estructuraciones de nuestro código. El uso periódico de esta herramienta para revisar el código durante un tiempo predeterminado evitamos que la deuda técnica del proyecto aumente ya que estaremos encontrados soluciones apropiadas a tiempo.
+
+**PythonAnywhere:** Esta ha sido la herramienta seleccionada para realizar el despliegue del sistema en la nube. Es una herramienta de uso gratuito que incluye diferentes opciones y parámetros para la configuración de los distintos proyectos por lo que hemos podido adaptarlo a nuestro caso logrando un correcto despliegue.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
 Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
+
+Durante el desarrollo del proyecto todos los integrantes del grupo han usado el mismo entorno de desarrollo. Como IDE se ha usado Visual Studio Code, como sistema operativo se ha usado Ubuntu 24.04.1 LTS y para la ejecución del sistema se ha usado un entorno virtual de python en el que se instalan todas las dependencias necesarias para la correcta ejecución de la aplicación.
+
+Para la instalación del sistema operativo, todos los integrantes del grupo han utilizado un USB booteable el cual instala la versión de Ubuntu 24.04.1 LTS. Algunos de los integrantes del grupo han instalado Ubuntu en una partición de sus discos duros (Pablo Giraldez Álvarez, Andreu Montagut Osuna, Alberto Monedero Martín y José Pérez Rodríguez) y otros han realizado la instalación del sistema operativo en un USB o en un disco duro externo (Pablo Benítez Oliva y Mario Rey Carmona).
+
+Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y seguir los pasos que se enumeran a continuación:
+      1.Descargar o clonar el repositorio del proyecto que se encuentra en: https://github.com/Decide-Part-Utrera/decide-part-utrera-2
+      2.Crear un entorno virtual en su propia maquina y activarlo:
+            python3 -m venv [nombre del entorno, p.e. "enV"]  ---> crear el entorno virtual
+            source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
+      3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
+            Django==2.0
+            pycryptodome==3.6.6
+            djangorestframework==3.7.7
+            django-cors-headers==2.1.0
+            requests==2.23.0
+            django-filter==1.1.0
+            psycopg2==2.8.4
+            django-rest-swagger==2.2.0
+            coverage==4.5.2
+            django-nose==1.4.6
+            django-import-export==2.0.1
+            ldap3==2.8.1
+            jsonnet==0.12.1
+            tablib
+            selenium
+      4.Instalar los requisitos para el funcionamiento del proyecto:
+            pip install -r requirements.txt
+      5.Instalar PostgreSQL:
+       
+          
+
+
 
 ### Ejercicio de propuesta de cambio
 Se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
