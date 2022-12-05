@@ -221,19 +221,19 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
 
 ### Ejercicio de propuesta de cambio
 En primer lugar, se realiza una reunión entre los miembros de subgrupo y en esta se hace la propuesta de cambio. Si la mayoría del equipo y el coordinador están de acuerdo, esta propuesta se aceptará y empezará el proceso que se describe a continuación:
-![figure1](https://ibb.co/Rpwr06t)
+![figure1](https://i.ibb.co/995KT4B/EGC-1.png)
 En primer lugar, se crea una Issue y se marca como abierta. Esta issue debe describir la propuesta de cambio y añadir la etiqueta correspondiente (en este caso test). Deberá ser asignada a aquellos miembros encargados de su realización.
-![figure2](https://ibb.co/ZzHcS1s)
+![figure2](https://i.ibb.co/F4s8Xqv/EGC-2.png)
 Además, habrá que añadir esta issue al tablero Kanban, en concreto al apartado To Do ya que aún no se ha comenzado su implementación.
 Una vez se comience la realización de la tarea esta cambiará de estado en el tablero Kanban pasando a In Progress y se creará la rama correspondiente desde la Issue creada anteriormente. Siguiendo nuestro formato de ramas, esta rama se llamará se llamará test-features-06-07 ya que nos encargaremos de realizar las pruebas correspondientes a las funcionalidades 06 y 07.
 En este momento tenemos todo listo para comenzar el desarrollo de este nuevo cambio. Para ello clonaremos el proyecto con el comando git clone utilizando el parámetro –branch para clonar directamente esta rama únicamente.
 Dado que nuestro desarrollo se ha realizado en parejas se compartiría una sesión mediante la herramienta LiveShare para que ambos desarrolladores puedan hacer uso de un mismo entorno de programación.
-![figure3](https://ibb.co/n19Nk18)
+![figure3](https://i.ibb.co/FY2L7Yq/EGC-3.png)
 Si la tarea requiere de interfaz visual deberá ejecutarse ./manage.py runserver para ver el correcto funcionamiento de esta. En este caso debido a que el ejemplo es sobre un test, deberemos ejecutar ./manage.py test census para ejecutar los test correspondientes a nuestro subgrupo y asegurarnos de que el que hemos añadido funciona correctamente.
-![figure4](https://ibb.co/s6dbw1D)
+![figure4](https://i.ibb.co/LJXYtgq/EGC-4.png)
 Una vez la tarea se haya completado debemos hacer commit incluyendo la línea Co-authored-by: que indica que este commit ha sido realizado por dos integrantes. Esta tarea estará ahora en la rama que hemos creado anteriormente.
 Ahora es el momento de mover nuestra tarea al estado In Revision en nuestro tablero Kanban. Otra pareja de compañeros será la encargada de revisar el código creado recientemente. Si estos consideran que todo ha sido realizado correctamente y además Codacy nos indica que el código es de la calidad esperada abriremos una nueva Pull-Request.
-![figure5](https://ibb.co/vDGF8LG)
+![figure5](https://i.ibb.co/fQ5g7r5/EGC-5.png)
 Una vez se acepte esta pull request por otro miembro del subgrupo los cambios pasarán a incluirse en la rama develop. En este momento ya se puede mover al estado Done la en el tablero Kanban.
 
 ### Conclusiones y trabajo futuro
