@@ -237,4 +237,5 @@ Ahora es el momento de mover nuestra tarea al estado In Revision en nuestro tabl
 Una vez se acepte esta pull request por otro miembro del subgrupo los cambios pasarán a incluirse en la rama develop. En este momento ya se puede mover al estado Done la en el tablero Kanban.
 
 ### Conclusiones y trabajo futuro
-Se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
+Tras la finalización del proyecto hemos obtenido una serie de conclusiones sobre el proceso y la finalización del mismo que se describen a continuación:
+* 
