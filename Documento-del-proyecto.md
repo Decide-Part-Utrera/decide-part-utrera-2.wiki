@@ -33,12 +33,18 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se han realizado los siguientes incrementos de funcionalidades en el módulo de Censo:
+
   **Exportación de Censo:** Se ha desarrollado una nueva funcionalidad que permite realizar exportaciones completas de censos o censos filtrados por diferentes parametros.Esto nos permite obtener en un archivo datos relevantes de los censos existentes, además de permitir diferente tipos de formatos para realizar la exportación.Esta funcionalidad fue abordada por los compañeros Alberto Monedero Martín y Pablo Benítez Oliva.
+
   **Reutilización de Censo:** Se ha desarrollado una nueva funcionalidad que permite usar de nuevo el censo de una votación en otra. Esta funcionalidad fue abordada por los compañeros Alberto Monedero Martín y Pablo Benítez Oliva.
   Front-end de administración 
+
   **Importación de censo mediante archivo Excel:** se ha implementado un sistema para poder importar nuevos censos en la aplicación. La importación se debe realizar usando un archivo en formato .xlsx, el cual puede contener uno o varios censos. El archivo de tiene que seguir un formato que viene explicado en la página para subir el archivo. Para que se pueda añadir un censo nuevo, el votante y la votación correspondiente, tienen que existir previamente. Tanto la funcionalidad como las pruebas han sido desarrolladas por José Rodríguez y Pablo Giráldez.
+
   **Importación de censo mediante LDAP:** se ha desarrollado también un sistema para importar usando el protocolo LDAP. Dicha funcionalidad cuenta con su propia página, en la que habría que elegir la votación deseada y especificar los datos correctos del servidor LDAP. Tanto la funcionalidad como las pruebas han sido desarrolladas por José Rodríguez y Pablo Giráldez.
+
   **Front-end de administración de censo:** en este incremento funcional, se ha implementado un front-end desde el cual podemos ver todos las entidades censo de la aplicación. Además se han creado dos vistas adicionales, la primera nos permite ver un listado de todas las votaciones y nos proporciona información acerca de su estado (en progreso o finalizada), la otra vista nos permite ver todos los usuarios que tienen permitido votar en una votación (vista de detalles de una votación). También, en la última vista nos podemos encontrar una serie de botones que nos permiten acceder a las funcionalidades mencionadas anteriormente y dos botones que nos van a permitir añadir votantes a una votación o eliminar votantes de la votación. Por último, se ha implementado una vista desde la que se nos permite registrarnos y otra vista que nos permite iniciar sesión si ya tenemos una cuenta creada en la aplicación, si deseamos entrar a las vistas que se han implementado o a las visas de las demás funcionalidades, podemos acceder a ellas a través de la barra de navegación que podemos encontrar en la parte superior de la página web. Este incremento funcional ha sido desarrollado por Andreu Montagut Osuna y Mario Rey Carmona. 
+
 
 
 ## Descripción del sistema (1.500 palabras aproximadamente)
