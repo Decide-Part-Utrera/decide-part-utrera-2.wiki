@@ -190,6 +190,7 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
       3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
 
 <code>            
+
             Django==2.0
             
             pycryptodome==3.6.6
@@ -219,6 +220,7 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             tablib
             
             selenium
+
 </code>            
       
       
