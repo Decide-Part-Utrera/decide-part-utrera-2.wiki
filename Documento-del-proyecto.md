@@ -56,7 +56,7 @@ Para realizar esta iteración funcional, se ha utilizado la librería para Djang
 
 * Primera parte:
   Exportación de Censo en Panel de Administración.
-  Lo primero que se realizo fue una nueva clase llamada CensusResource que se encuentra en el archivod e admin.py, que es una clase requerida por la libreria de import-export que se necesita para poder realizar cualquier operación de importación o de exportación de datos. Tras esto, en la clase de CensusAdmin se modificó los parametros de entrada añadiendo un nuevo parametro llamado ImportExportModelAdmin que simplemente funciona como una extensión del modelo de administrador de Django base y dentro de esta clase se añadio un nuevo atributo, "resource_class" que contiene la clase de CensusResource comentada anteriormente.
+  Lo primero que se realizo fue una nueva clase llamada CensusResource que se encuentra en el archivo de admin.py, que es una clase requerida por la libreria de import-export que se necesita para poder realizar cualquier operación de importación o de exportación de datos. Tras esto, en la clase de CensusAdmin se modificó los parametros de entrada añadiendo un nuevo parametro llamado ImportExportModelAdmin que simplemente funciona como una extensión del modelo de administrador de Django base y dentro de esta clase se añadio un nuevo atributo, "resource_class" que contiene la clase de CensusResource comentada anteriormente.
   Simplemente con estas modificaciones en el codigo al ir al panel de administración de Django pulsar dentro de la clase Census y dentro de esta en Census, arriba a la derecha te aparecerá un botón que te redirige a una nueva página en la que te permite importar/exportar eligiendo el formato deseado, destacando algunos como (csv,json,xls).
 
 * Segunda parte:
@@ -96,7 +96,7 @@ Para poder llevar a cabo la funcionalidad de importar mediante LDAP, se han crea
 
 Para poder acceder a esta funcionalidad, se hará mediante un formulario contenido en la clase forms.py, el cual contendrá todos los parámetros descritos previamente. Para ello existe un archivo HTML en la carpeta 'templates', en el que se contiene esta vista y que está también contenido en la clase urls.py.  
 
-Dentro de views.py tenemos el método 'importCensusFromLdapVotacion' que nos permite validar estos datos y manejar cualquier posible excepción que se pueda producir. Lo primero es comprobar que el usuario logueado es staff y que se hace un POST, en caso contrario, se redirije al formulario para que se rellenen los datos. A continuación se comprueban los datos que se han introducido en el formulario y se comprueban que los usuarios de la rama existen, en caso contrario o de que haya algún problema con los datos introducidos, se maneja la excepción. 
+Dentro de views.py tenemos el método <code>importCensusFromLdapVotacion</code> que nos permite validar estos datos y manejar cualquier posible excepción que se pueda producir. Lo primero es comprobar que el usuario logueado es staff y que se hace un POST, en caso contrario, se redirije al formulario para que se rellenen los datos. A continuación se comprueban los datos que se han introducido en el formulario y se comprueban que los usuarios de la rama existen, en caso contrario o de que haya algún problema con los datos introducidos, se maneja la excepción. 
 También se comprueba si los usuarios de la rama, ya están contenidos en dicha votación, en cuyo caso, se maneja esta excepción y se informa de que dicho usuario ya pertenece a la votación.
 
 En esta funcionalidad, es necesario que los miembros cuyo censo se quiera importar, existan previamente en el sistema. Para poder comprobar este sistema, habría que introducir los siguientes datos:
@@ -109,9 +109,9 @@ En esta funcionalidad, es necesario que los miembros cuyo censo se quiera import
 ### Importación de Censo mediante Excel
   Esta funcionalidad consiste en poder importar uno o varios censos mediante un archivo en formato xlsx. En la misma página para importar desde Excel, se dan instrucciones sobre el formato que debe seguir este mismo archivo. Este archivo tiene que estar estructurado en dos columnas, la primera debe ser el voting_id y la segunda debe ser el voter_id. Para que este método funcione correctamente, tanto votación como votante deben existir previamente. 
 
-  Para esta funcionalidad se utilizan dos métodos contenidos en la clase views.py, el primero, llamado 'importar()', para realizar la importación y el segundo, llamado 'validate_dataset()' para comprobar que el archivo Excel subido tiene la estructura necesaria y que los votantes y las votaciones existen previamente en la base de datos.
+  Para esta funcionalidad se utilizan dos métodos contenidos en la clase views.py, el primero, <code>importar()</code>, para realizar la importación y el segundo, llamado <code>validate_dataset()</code> para comprobar que el archivo Excel subido tiene la estructura necesaria y que los votantes y las votaciones existen previamente en la base de datos.
 
-  El método importar(), lo primero que hace es comprobar el usuario logueado es staff y luego comprobar que se hace un POST, en caso contrario devuelve al formulario nuevamente. Dentro del método se manejan varias excepciones y se hace uso del método validate_dataset() para ver si el archivo cumple con la estructura necesaria, en caso contrario, devuelve un mensaje de error.
+  El método <code>importar()</code>, lo primero que hace es comprobar el usuario logueado es staff y luego comprobar que se hace un POST, en caso contrario devuelve al formulario nuevamente. Dentro del método se manejan varias excepciones y se hace uso del método <code>validate_dataset()</code> para ver si el archivo cumple con la estructura necesaria, en caso contrario, devuelve un mensaje de error.
 
 
 
@@ -237,13 +237,13 @@ En primer lugar, se realiza una reunión entre los miembros de subgrupo y en est
 En primer lugar, se crea una Issue y se marca como abierta. Esta issue debe describir la propuesta de cambio y añadir la etiqueta correspondiente (en este caso test). Deberá ser asignada a aquellos miembros encargados de su realización.
 ![figure2](https://i.ibb.co/F4s8Xqv/EGC-2.png)
 Además, habrá que añadir esta issue al tablero Kanban, en concreto al apartado To Do ya que aún no se ha comenzado su implementación.
-Una vez se comience la realización de la tarea esta cambiará de estado en el tablero Kanban pasando a In Progress y se creará la rama correspondiente desde la Issue creada anteriormente. Siguiendo nuestro formato de ramas, esta rama se llamará se llamará test-features-06-07 ya que nos encargaremos de realizar las pruebas correspondientes a las funcionalidades 06 y 07.
+Una vez se comience la realización de la tarea esta cambiará de estado en el tablero Kanban pasando a In Progress y se creará la rama correspondiente desde la Issue creada anteriormente. Siguiendo nuestro formato de ramas, esta rama se llamará se llamará **test-features-06-07** ya que nos encargaremos de realizar las pruebas correspondientes a las funcionalidades 06 y 07.
 En este momento tenemos todo listo para comenzar el desarrollo de este nuevo cambio. Para ello clonaremos el proyecto con el comando git clone utilizando el parámetro –branch para clonar directamente esta rama únicamente.
 Dado que nuestro desarrollo se ha realizado en parejas se compartiría una sesión mediante la herramienta LiveShare para que ambos desarrolladores puedan hacer uso de un mismo entorno de programación.
 ![figure3](https://i.ibb.co/FY2L7Yq/EGC-3.png)
-Si la tarea requiere de interfaz visual deberá ejecutarse ./manage.py runserver para ver el correcto funcionamiento de esta. En este caso debido a que el ejemplo es sobre un test, deberemos ejecutar ./manage.py test census para ejecutar los test correspondientes a nuestro subgrupo y asegurarnos de que el que hemos añadido funciona correctamente.
+Si la tarea requiere de interfaz visual deberá ejecutarse <code>./manage.py runserver</code> para ver el correcto funcionamiento de esta. En este caso debido a que el ejemplo es sobre un test, deberemos ejecutar <code>./manage.py test census</code> para ejecutar los test correspondientes a nuestro subgrupo y asegurarnos de que el que hemos añadido funciona correctamente.
 ![figure4](https://i.ibb.co/LJXYtgq/EGC-4.png)
-Una vez la tarea se haya completado debemos hacer commit incluyendo la línea Co-authored-by: que indica que este commit ha sido realizado por dos integrantes. Esta tarea estará ahora en la rama que hemos creado anteriormente.
+Una vez la tarea se haya completado debemos hacer commit incluyendo la línea <code>Co-authored-by: </code> que indica que este commit ha sido realizado por dos integrantes. Esta tarea estará ahora en la rama que hemos creado anteriormente.
 Ahora es el momento de mover nuestra tarea al estado In Revision en nuestro tablero Kanban. Otra pareja de compañeros será la encargada de revisar el código creado recientemente. Si estos consideran que todo ha sido realizado correctamente y además Codacy nos indica que el código es de la calidad esperada abriremos una nueva Pull-Request.
 ![figure5](https://i.ibb.co/fQ5g7r5/EGC-5.png)
 Una vez se acepte esta pull request por otro miembro del subgrupo los cambios pasarán a incluirse en la rama develop. En este momento ya se puede mover al estado Done la en el tablero Kanban.
