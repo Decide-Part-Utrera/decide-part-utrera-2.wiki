@@ -187,8 +187,8 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
 1. Descargar o clonar el repositorio del proyecto que se encuentra en: https://github.com/Decide-Part-Utrera/decide-part-utrera-2
       
 2. Crear un entorno virtual en su propia maquina y activarlo:
-            python3 -m venv [nombre del entorno, p.e. "enV"]  ---> crear el entorno virtual
-            source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
+            * <code>python3 -m venv [nombre del entorno, p.e. "enV"]</code>  ---> crear el entorno virtual
+            * <code>source [nombre del entorno, p.e. “egc”]/bin/activate</code> ---> activar el entorno virtual
       
 3. Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
 
