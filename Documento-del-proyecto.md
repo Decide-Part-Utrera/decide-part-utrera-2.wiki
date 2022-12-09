@@ -188,8 +188,9 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             python3 -m venv [nombre del entorno, p.e. "enV"]  ---> crear el entorno virtual
             source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
       3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
-            
-            <code>Django==2.0
+
+<code>            
+            Django==2.0
             
             pycryptodome==3.6.6
             
@@ -218,7 +219,7 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             tablib
             
             selenium
-            
+</code>            
       
       
   4.Instalar los requisitos para el funcionamiento del proyecto:
