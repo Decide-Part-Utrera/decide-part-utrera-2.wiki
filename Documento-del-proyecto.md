@@ -189,19 +189,21 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
       3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
 
-<code>            
+* <code>            
             Django==2.0
+
 </code>
 
-<code>  
+* <code>  
             pycryptodome==3.6.6
+
 </code>
 
 <code>              
             djangorestframework==3.7.7
 </code>
 
-<code>      
+* <code>      
             django-cors-headers==2.1.0
 </code>
 
