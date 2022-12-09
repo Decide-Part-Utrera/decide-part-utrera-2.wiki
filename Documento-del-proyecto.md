@@ -9,9 +9,9 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
 [Montagut Osuna, Andreu](https://github.com/andmonosu) | 55 | XX | YY | ZZ | II | Descripción breve 
-[Monedero Martín, Alberto](https://github.com/albertjcuac) | 54 | XX | YY | ZZ | II | Descripción breve 
+[Monedero Martín, Alberto](https://github.com/albertjcuac) | 54 | XX | YY | ZZ | II | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
 [Pérez Rodríguez, José](https://github.com/josperrod9) | 58 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
-[Benítez Oliva, Pablo](https://github.com/Bamtop) | 52 | XX | YY | ZZ | II | Descripción breve 
+[Benítez Oliva, Pablo](https://github.com/Bamtop) | 52 | XX | YY | ZZ | II | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
 [Rey Carmona, Mario](https://github.com/mariorey) | 54 | XX | YY | ZZ | II | Descripción breve 
 [Giráldez Álvarez, Pablo](https://github.com/pabgiralv) | 52 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
 
@@ -54,24 +54,24 @@ En el Decide base que se nos proporciona se han realizado varios incrementos fun
 Para explicar la implementación de este incremento funcional lo dividiremos en dos partes, una primera en la que se realizó la exportación de censo mediante el panel de administración de Django y una segunda parte en la que se realizò la exportación de censo mediante URL y usando interfaces tambien desarrolladas por el equipo para que se realizara la exportación de manera mucho mas natural, facil e intuitiva.
 Para realizar esta iteración funcional, se ha utilizado la librería para Django django-import-export. Algo importante que tener en cuenta, que nos pasó al usar esta libreria es que si instalas esta librería con la ultima version puede ser que te modifique las versiones de otras librerias o dependencias del proyecto como por ejemplo "tablib". En nuestro caso para que nos funcionara todo correctamente usamos la version 2.0.1 de la versión de django-import-export.
 
-Primera parte:
+* Primera parte:
   Exportación de Censo en Panel de Administración.
   Lo primero que se realizo fue una nueva clase llamada CensusResource que se encuentra en el archivod e admin.py, que es una clase requerida por la libreria de import-export que se necesita para poder realizar cualquier operación de importación o de exportación de datos. Tras esto, en la clase de CensusAdmin se modificó los parametros de entrada añadiendo un nuevo parametro llamado ImportExportModelAdmin que simplemente funciona como una extensión del modelo de administrador de Django base y dentro de esta clase se añadio un nuevo atributo, "resource_class" que contiene la clase de CensusResource comentada anteriormente.
   Simplemente con estas modificaciones en el codigo al ir al panel de administración de Django pulsar dentro de la clase Census y dentro de esta en Census, arriba a la derecha te aparecerá un botón que te redirige a una nueva página en la que te permite importar/exportar eligiendo el formato deseado, destacando algunos como (csv,json,xls).
 
-Segunda parte:
+* Segunda parte:
 Para la exportación del censo, se han implementado 3 funcionalidades distintas, a las cuales se puede acceder, bien mediante la url, enviando los parámetos necesarios para su funcionamiento por la misma, o bien mediante una interfaz.El desarrollo de esta funciones se encuentran en el archivo view.py del modulo de censo. Las funcionalidades son las siguientes:
 
-  Exportación de todos los censos (export(request,format)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos de la aplicación. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/export/<format>/".
+  * **Exportación de todos los censos (export(request,format)):** Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos de la aplicación. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/export/<format>/".
   Un ejemplo del uso de esta funcionalidad mediante url sería: "census/export/csv" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .csv con el nombre de census completo.
   
-  Exportación de todos los censos de un votante (exportByVoter(request, format, voter_id)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos en los que aparece un votante concreto. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoter/<int:voter_id>/<format>/".
+  * **Exportación de todos los censos de un votante (exportByVoter(request, format, voter_id)):** Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos en los que aparece un votante concreto. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoter/<int:voter_id>/<format>/".
   Un ejemplo del uso de esta funcionalidad mediante url sería: "census/exportbyVoter/1/xls" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .xls (excel) con el nombre de census que contiene los censos filtrados por el votante 1.
   
-  Exportación de todos los censos de una votación (exportByVoting(request, format, voting_id)): Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos pertenecientes a una votación concreta. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoting/<int:voting_id>/<format>/".
+  * **Exportación de todos los censos de una votación (exportByVoting(request, format, voting_id)):** Esta funcionalidad, devuelve en el formato elegido (csv, xls o json), la información de todos los censos pertenecientes a una votación concreta. Para acceder a esta funcionalidad a partir de la URL se debe utilizar: "census/exportbyVoting/<int:voting_id>/<format>/".
    Un ejemplo del uso de esta funcionalidad mediante url sería: "census/exportbyVoting/1/json" al introducir dicha URL y pulsar Enter se te descargara automaticamente un archivo con extensión .json con el nombre de census que contiene los censos filtrados por la votación 1.
   
-  Todas las funcionalidades también pueden utilizarse a través de la interfaz de la aplicación, y los botones para acceder a ellas se encuentran en la barra de navegación de la página de votaciones (se puede acceder mediante la URL "census/voting").
+  * Todas las funcionalidades también pueden utilizarse a través de la interfaz de la aplicación, y los botones para acceder a ellas se encuentran en la barra de navegación de la página de votaciones (se puede acceder mediante la URL "census/voting").
   
 
  
@@ -79,10 +79,10 @@ Para la exportación del censo, se han implementado 3 funcionalidades distintas,
 
 Esta funcionalidad, nos permite seleccionar una votación con censo y una votación nueva que todavía no tenga censo, para reutilizar el censo de la primera en la segunda, lo cual agiliza la realización de votaciones cuyos votantes coincidan.
 Para la reutilización del censo, al igual que en la exportación, se puede acceder de dos maneras posibles:
-  Uso por URL: Para utilizar esta funcionalidad a través de la url, se debe utilizar: "reuse/<int:old_voting>/<int:new_voting>/"
+  * Uso por URL: Para utilizar esta funcionalidad a través de la url, se debe utilizar: "reuse/<int:old_voting>/<int:new_voting>/"
   Por ejemplo, "reuse/1/2/", reutilizaría el censo de la votación con id 1 para la votación con id 2. Si el resultado de la petición es positiva, te aparecera en pantalla una frase indicando el exito de la petición.
   
-  Mediante interfaz: Para poder usar esta funcionalidad mediante interfaz deberás ir a la url "census/voting" y en la barra de navegación que se encuentra en la parte superior encontrara un apartado que pone "Reutilización de Censo", tras pulsar, te redirige a una interfaz en la que seleccionando la id de una votación (votación antigua) que contiene votantes y una nueva votación que no contiene votantes, usará los votantes de la "votación antigua" para crear el censo de la "votación nueva".
+  * Mediante interfaz: Para poder usar esta funcionalidad mediante interfaz deberás ir a la url "census/voting" y en la barra de navegación que se encuentra en la parte superior encontrara un apartado que pone "Reutilización de Censo", tras pulsar, te redirige a una interfaz en la que seleccionando la id de una votación (votación antigua) que contiene votantes y una nueva votación que no contiene votantes, usará los votantes de la "votación antigua" para crear el censo de la "votación nueva".
 
 
 
@@ -177,7 +177,6 @@ En este momento, Andreu ya podrá completar su funcionalidad en su rama particul
 
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
-Debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 
 Durante el desarrollo del proyecto todos los integrantes del grupo han usado el mismo entorno de desarrollo. Como IDE se ha usado Visual Studio Code, como sistema operativo se ha usado Ubuntu 24.04.1 LTS y para la ejecución del sistema se ha usado un entorno virtual de python en el que se instalan todas las dependencias necesarias para la correcta ejecución de la aplicación.
 
@@ -189,25 +188,41 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             python3 -m venv [nombre del entorno, p.e. "enV"]  ---> crear el entorno virtual
             source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
       3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
+            <code>
             Django==2.0
+            
             pycryptodome==3.6.6
+            
             djangorestframework==3.7.7
+            
             django-cors-headers==2.1.0
+            
             requests==2.23.0
+            
             django-filter==1.1.0
+            
             psycopg2==2.8.4
+            
             django-rest-swagger==2.2.0
+
             coverage==4.5.2
+            
             django-nose==1.4.6
+            
             django-import-export==2.0.1
+            
             ldap3==2.8.1
+            
             jsonnet==0.12.1
+            
             tablib
+            
             selenium
+            </code>
       4.Instalar los requisitos para el funcionamiento del proyecto:
             pip install -r requirements.txt
       5.Instalar PostgreSQL:
-       
+      
           
 
 
