@@ -183,11 +183,14 @@ Durante el desarrollo del proyecto todos los integrantes del grupo han usado el 
 Para la instalación del sistema operativo, todos los integrantes del grupo han utilizado un USB booteable el cual instala la versión de Ubuntu 24.04.1 LTS. Algunos de los integrantes del grupo han instalado Ubuntu en una partición de sus discos duros (Pablo Giraldez Álvarez, Andreu Montagut Osuna, Alberto Monedero Martín y José Pérez Rodríguez) y otros han realizado la instalación del sistema operativo en un USB o en un disco duro externo (Pablo Benítez Oliva y Mario Rey Carmona).
 
 Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y seguir los pasos que se enumeran a continuación:
-      1.Descargar o clonar el repositorio del proyecto que se encuentra en: https://github.com/Decide-Part-Utrera/decide-part-utrera-2
-      2.Crear un entorno virtual en su propia maquina y activarlo:
+      
+1. Descargar o clonar el repositorio del proyecto que se encuentra en: https://github.com/Decide-Part-Utrera/decide-part-utrera-2
+      
+2. Crear un entorno virtual en su propia maquina y activarlo:
             python3 -m venv [nombre del entorno, p.e. "enV"]  ---> crear el entorno virtual
             source [nombre del entorno, p.e. “egc”]/bin/activate ---> activar el entorno virtual
-      3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
+      
+3. Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
 
 * <code>            
             Django==2.0
