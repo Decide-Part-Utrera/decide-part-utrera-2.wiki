@@ -190,37 +190,49 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
       3.Acceder al archivo requirement.txt y comprobar que lo que contiene dicho archivo es lo siguiente:
 
 <code>            
-
             Django==2.0
-            
+</code>
+<code>  
             pycryptodome==3.6.6
-            
+</code>
+<code>              
             djangorestframework==3.7.7
-            
+</code>
+<code>      
             django-cors-headers==2.1.0
-            
-            requests==2.23.0
-            
+</code>
+<code>              
+            requests==2.23.0      
+</code>
+<code>  
             django-filter==1.1.0
-            
+</code>
+<code>  
             psycopg2==2.8.4
-            
+</code>
+<code>  
             django-rest-swagger==2.2.0
-
+</code>
+<code>  
             coverage==4.5.2
-            
+</code>
+<code>  
             django-nose==1.4.6
-            
+</code>
+<code>  
             django-import-export==2.0.1
-            
+</code>
+<code>  
             ldap3==2.8.1
-            
+</code>
+<code>  
             jsonnet==0.12.1
-            
+</code>
+<code>  
             tablib
-            
+</code>
+<code>  
             selenium
-
 </code>            
       
       
