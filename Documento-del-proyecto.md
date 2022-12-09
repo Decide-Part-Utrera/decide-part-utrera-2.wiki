@@ -250,9 +250,10 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
 </code>            
       
       
-  4.Instalar los requisitos para el funcionamiento del proyecto:
-            pip install -r requirements.txt
-      5.Instalar PostgreSQL:         
+  4. Instalar los requisitos para el funcionamiento del proyecto:
+            <code>pip install -r requirements.txt</code>
+
+  5. Instalar PostgreSQL:         
 
 
 
