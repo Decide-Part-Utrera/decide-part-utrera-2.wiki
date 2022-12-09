@@ -191,15 +191,13 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
 
 * <code>            
             Django==2.0
-
 </code>
 
 * <code>  
             pycryptodome==3.6.6
-
 </code>
 
-<code>              
+* <code>              
             djangorestframework==3.7.7
 </code>
 
@@ -207,47 +205,47 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
             django-cors-headers==2.1.0
 </code>
 
-<code>              
+* <code>              
             requests==2.23.0      
 </code>
 
-<code>  
+* <code>  
             django-filter==1.1.0
 </code>
 
-<code>  
+* <code>  
             psycopg2==2.8.4
 </code>
 
-<code>  
+* <code>  
             django-rest-swagger==2.2.0
 </code>
 
-<code>  
+* <code>  
             coverage==4.5.2
 </code>
 
-<code>  
+* <code>  
             django-nose==1.4.6
 </code>
 
-<code>  
+* <code>  
             django-import-export==2.0.1
 </code>
 
-<code>  
+* <code>  
             ldap3==2.8.1
 </code>
 
-<code>  
+* <code>  
             jsonnet==0.12.1
 </code>
 
-<code>  
+* <code>  
             tablib
 </code>
 
-<code>  
+* <code>  
             selenium
 </code>            
       
