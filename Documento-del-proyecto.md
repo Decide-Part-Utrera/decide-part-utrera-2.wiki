@@ -8,14 +8,14 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[Montagut Osuna, Andreu](https://github.com/andmonosu) | 55 | XX | YY | ZZ | II | Descripción breve 
-[Monedero Martín, Alberto](https://github.com/albertjcuac) | 54 | XX | YY | ZZ | II | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
-[Pérez Rodríguez, José](https://github.com/josperrod9) | 58 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
-[Benítez Oliva, Pablo](https://github.com/Bamtop) | 52 | XX | YY | ZZ | II | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
-[Rey Carmona, Mario](https://github.com/mariorey) | 54 | XX | YY | ZZ | II | Descripción breve 
-[Giráldez Álvarez, Pablo](https://github.com/pabgiralv) | 52 | XX | YY | ZZ | II | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
+[Montagut Osuna, Andreu](https://github.com/andmonosu) | 65 | 18 | 540 | 7 | 9 | Front-end de administración de censo. Funcionalidades Log-In, Register y Log-Out. Funcionalidades de creación de censo a partir de votación, asignar votante a votación, eliminación de votante de votación y listado de censo. Casos de test sobre estas funcionalidades.
+[Monedero Martín, Alberto](https://github.com/albertjcuac) | 64 | 10 | 285 | 13 | 10 | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
+[Pérez Rodríguez, José](https://github.com/josperrod9) | 68 | 29 | 690 | 6 | 6 | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
+[Benítez Oliva, Pablo](https://github.com/Bamtop) | 62 | 17 | 307 | 13 | 10 | Importación y Exportación de censo en panel de administración. Exportación de censo con distintos formatos (csv,xls,json) y filtros (vontantes y votación). Reutilización de censos para nuevas votaciones. Implementación de test para probar las funcionalidades anteriores.
+[Rey Carmona, Mario](https://github.com/mariorey) | 64 | 6 | 406 | 7 | 7 | Front-end de administración de censo. Funcionalidades Log-In, Register y Log-Out. Funcionalidades de creación de censo a partir de votación, asignar votante a votación, eliminación de votante de votación y listado de censo. Casos de test sobre estas funcionalidades.
+[Giráldez Álvarez, Pablo](https://github.com/pabgiralv) | 62 | 4 | 223 | 6 | 6 | Importación de censo desde LDAP y desde archivo .xlsx. Implementación de tests para probar estas funcionalidades. 
 
-**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
+**TOTAL** | 385  | 84 | 2.451 | 26 | 25 | Se ha implementado 5 incrementos funcionales al modulo de censo decide que contiene interaciones con nuevas funcionalidades y una interfaz nueva de usuario, aparte de los incrementos se han realizado un total de 26 pruebas de varios tipos que cubren las nuevas funcionalidades. Se han realizado 2451 lineas en total (estos datos son proporcionados por la herramienta git fame) y una automatizacíon de pruebas proporcionado por git Action, por ultimo se ha realizado el despliegue en Docker y en PythonAnywhere (cambiando la base de datos a SQlite para que se pudiera realizar el despliegue en al SaaS), este cambio esta consensuado con nuestro profesor de practicas.
 
 La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
   * Horas: número de horas empleadas en el proyecto
@@ -30,6 +30,8 @@ Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar
 * [decide-part-utrera-1](https://github.com/Decide-Part-Utrera/decide-part-utrera-1): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Visualización. 
 * [decide-part-utrera-2](https://github.com/Decide-Part-Utrera/decide-part-utrera-2): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Censo. 
 * [decide-part-utrera-3](https://github.com/Decide-Part-Utrera/decide-part-utrera-3): Este subgrupo es el encargado de añadir funcionalidades nuevas al modulo de Post-procesado. 
+
+Tras hablar el último seguimiento de prácticas con nuestro tutor (seguimiento de prácticas del M3), llegamos al acuerdo de no integrar con los otros 2 equipos, ya que nuestra intención era ir realizando una integración continua durante todo el proceso de realización del proyecto y no integrar todo al final, y los otros dos equipos dejaron el trabajo para última hora y pretendían integrar los 3 repositorios justo antes del M3, es por este desacuerdo entre equipos que se llegó a la decisión de que cada grupo realizara su trabajo de manera individual convirtiendose en un proyecto de tipo **single**.
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Se han realizado los siguientes incrementos de funcionalidades en el módulo de Censo:
@@ -100,10 +102,10 @@ Dentro de views.py tenemos el método <code>importCensusFromLdapVotacion</code> 
 También se comprueba si los usuarios de la rama, ya están contenidos en dicha votación, en cuyo caso, se maneja esta excepción y se informa de que dicho usuario ya pertenece a la votación.
 
 En esta funcionalidad, es necesario que los miembros cuyo censo se quiera importar, existan previamente en el sistema. Para poder comprobar este sistema, habría que introducir los siguientes datos:
- * URL del servidor LDAP: ldap.forumsys.com:389
- * Nombre de usuario del servidor LDAP: cn=read-only-admin,dc=example,dc=com
- * Rama del servidor LDAP: ou=mathematicians,dc=example,dc=com
- * Contraseña del usuario: password
+ * URL del servidor LDAP: _ldap.forumsys.com:389_
+ * Nombre de usuario del servidor LDAP: _cn=read-only-admin,dc=example,dc=com_
+ * Rama del servidor LDAP: _ou=mathematicians,dc=example,dc=com_
+ * Contraseña del usuario: _password_
 
 
 ### Importación de Censo mediante Excel
@@ -147,33 +149,25 @@ Para la documentación de cada subgrupo contamos con una página en el apartado 
 
 A parte de las herramientas mencionadas anteriormente se han empleado algunas otras para añadir un seguimiento más exhaustivo del proyecto, siendo estas herramientas puestas en común para todos los subgrupos del sistema como recomendación de utilización. Estas herramientas son las siguientes:
 
-**Clockify:** Con esta herramienta hemos realizado una medición del tiempo dedicado para cada una de las tareas, además de tener una visión estadística del incremento de funcionalidades semanales junto con el tiempo dedicado a cada tarea. Gracias a esto, también podíamos revisar que el reparto de tareas fuera equilibrado viendo que la cantidad de horas de cada miembro del grupo avanzaba de forma similar. También obtenemos el máximo de horas invertido en el proyecto por cada miembro por medio de esta esta herramienta.
+* **Clockify:** Con esta herramienta hemos realizado una medición del tiempo dedicado para cada una de las tareas, además de tener una visión estadística del incremento de funcionalidades semanales junto con el tiempo dedicado a cada tarea. Gracias a esto, también podíamos revisar que el reparto de tareas fuera equilibrado viendo que la cantidad de horas de cada miembro del grupo avanzaba de forma similar. También obtenemos el máximo de horas invertido en el proyecto por cada miembro por medio de esta esta herramienta.
 
-**Codacy:** esta herramienta nos permite analizar la calidad de nuestro código y del cumplimiento de buenas prácticas a la hora de realizar el desarrollo. Gracias a esto evitamos errores provocados por bad smells o malas estructuraciones de nuestro código. El uso periódico de esta herramienta para revisar el código durante un tiempo predeterminado evitamos que la deuda técnica del proyecto aumente ya que estaremos encontrados soluciones apropiadas a tiempo.
+* **Codacy:** esta herramienta nos permite analizar la calidad de nuestro código y del cumplimiento de buenas prácticas a la hora de realizar el desarrollo. Gracias a esto evitamos errores provocados por bad smells o malas estructuraciones de nuestro código. El uso periódico de esta herramienta para revisar el código durante un tiempo predeterminado evitamos que la deuda técnica del proyecto aumente ya que estaremos encontrados soluciones apropiadas a tiempo.
 
-**PythonAnywhere:** Esta ha sido la herramienta seleccionada para realizar el despliegue del sistema en la nube. Es una herramienta de uso gratuito que incluye diferentes opciones y parámetros para la configuración de los distintos proyectos por lo que hemos podido adaptarlo a nuestro caso logrando un correcto despliegue.
+* **PythonAnywhere:** Esta ha sido la herramienta seleccionada para realizar el despliegue del sistema en la nube. Es una herramienta de uso gratuito que incluye diferentes opciones y parámetros para la configuración de los distintos proyectos por lo que hemos podido adaptarlo a nuestro caso logrando un correcto despliegue.
 
-**LiveShare:** Ya que decidimos realizar las tareas en parejas esta herramienta fue de gran ayuda. Para evitar incompatibilidades entre los miembros a los que le había sido asignada una misma tarea utilizamos esta extensión de VisualStudio que nos permitía a ambos escribir código desde un mismo equipo. El hecho de poder compartir el entorno de programación con el otro integrante de la pareja agilizó el proceso de creación de funcionalidades en una gran medida.
+* **LiveShare:** Ya que decidimos realizar las tareas en parejas esta herramienta fue de gran ayuda. Para evitar incompatibilidades entre los miembros a los que le había sido asignada una misma tarea utilizamos esta extensión de VisualStudio que nos permitía a ambos escribir código desde un mismo equipo. El hecho de poder compartir el entorno de programación con el otro integrante de la pareja agilizó el proceso de creación de funcionalidades en una gran medida.
+
+* **Github Actions:** Esta herramienta ha sido utilizada para automatizar los test y analizar la calidad del código dentro de la aplicación. Gracias a esta herramienta dentro de GitHub se ha podido obtener las métricas de Codacy como la cobertura de tests. 
 
 Para cualquier cambio realizado dentro de la aplicación, dependiendo del tipo que fuera, lo primero en realizar era su respectiva tarea y su etiqueta en GitHub, donde se asignaba a los distintos miembros, su Milestone correspondiente y su rama desde la que trabajar, tras esto las añadíamos al tablero Kanban donde íbamos modificando su estado en función del trabajo que se estuviera realizando sobre dicha tarea. Una vez dicha tarea se realizara, los nuevos cambios eran subidos a la rama develop y la tarea pasaba a fase de revisión donde se revisaba que todo lo que se hubiera realizado para comprobar si la funcionalidad creada tuviera fallos o no. En el caso de que se tuvieran fallos, se creaba su respectiva issue etiquetándola como bug y dependiendo del impacto se solucionaba el fallo dentro de la rama bugfix o se creaba su respectiva rama para solucionarla en el caso de que fuera una incidencia más grande. Una vez solucionado los fallos de la incidencia en el caso que los hubiera la tarea se marcaba como Done en el tablero y se cerraba la issue. 
+
+Para el despliegue como ya hemos mencionado anteriormente, hemos utilizado la herramienta PythonAnywhere. Esta herramienta solo permitía la utilización de bases de datos SQLite3 por lo que hemos adaptado todo el proyecto decide a esta tecnología. Hemos tenido que realizar numerosos cambios para lograr esto, entre ellos la instalación de módulos que cubrían funcionalidades 
 
 Para mostrar cómo ha sido la comunicación y los procesos internos de nuestro grupo vamos a mostrar cómo se lleva a cabo una propuesta de cambio, en este caso de ejemplo vamos a ver cómo sería una propuesta de cambio entre los propios miembros de nuestro subgrupo:
 
 El desarrollador Andreu Montagut toma la decisión de que necesita integrar su parte con la del desarrollador Alberto Monedero debido a que para cumplir su funcionalidad necesitaba de la integración con la implementada por Alberto. En este caso es para añadir una nueva template donde realizar la exportación del censo a los diferentes métodos posibles(JSON, CSV y xlsx).
 En primer lugar, Andreu Montagut comunica su necesidad de integración al coordinador del proyecto, José Pérez quien será el encargado de dar su aprobación a esta petición. En ese caso Andreu deberá ponerse en contacto mediante la herramienta Discord con Alberto donde concertarán una reunión. Durante esta reunión se realizará la integración de las ramas pertenecientes a cada uno de esos miembros presentes en la rama develop, debiendo resolver los conflictos correspondientes para el correcto funcionamiento de la rama resultante. Una vez que esta rama develop esté funcionando, Andreu podrá sincronizar su rama dedicada a la funcionalidad con esta rama develop en la que ha sido realizada la integración. 
 En este momento, Andreu ya podrá completar su funcionalidad en su rama particular y podrá integrar su nuevo código con la rama develop siguiendo el proceso descrito anteriormente.
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
@@ -227,7 +221,28 @@ Para desplegar el proyecto es necesario utilizar un sistema operativo Linux, y s
   4. Instalar los requisitos para el funcionamiento del proyecto:
             <code>pip install -r requirements.txt</code>
 
-  5. Instalar PostgreSQL:         
+  5. Para configurar PostgreSQL, habría que ejecutar los siguientes comandos: 
+
+  * Entramos a postgres con: <code>sudo su - postgres</code>
+
+  * Creamos el usuario decide: <code>psql -c "create user decide with password 'decide'"</code>
+
+  * Creamos la base de datos perteneciente al usuario decide: <code>psql -c "create database decide owner decide"</code>
+
+
+  6. Para arrancar la aplicación habrá que ejecutar los siguientes comandos:
+
+  * Entramos en la carpeta decide: <code>cd decide</code>
+
+  * Realizamos la primera migración para preparar la base de datos: <code>./manage.py migrate</code>
+
+  * Creamos un usuario para poder usar la aplicación: <code>./manage.py createsuperuser</code>
+
+  * Arrancamos la aplicación: <code>./manage.py runserver</code>
+
+
+
+
 
 
 
@@ -250,13 +265,14 @@ Una vez se acepte esta pull request por otro miembro del subgrupo los cambios pa
 
 ### Conclusiones y trabajo futuro
 Tras la finalización del proyecto hemos obtenido una serie de conclusiones sobre el proceso y la finalización de este que se describen a continuación:
-Al inicio del proyecto no se conocía la duración que iba a conllevar cada una de las tareas del proyecto por lo que fue necesaria realizar una estimación del tiempo de estas. Planificamos reuniones cada semana para ir gestionando la evolución de la realización de las tareas. Finalmente, este formato de reuniones semanales se mantuvo hasta el final del proyecto ya que fue de gran utilidad para ver el incremento gradualmente y poder realizar el desarrollo en pequeños incrementos. De esto aprendimos la importancia de realizar una estimación de la duración de las tareas y a modificar este si fuera necesario a lo largo del tiempo. También aprendimos a la importancia de la comunicación con los miembros de desarrollo de un mismo equipo.
+Al inicio del proyecto, no se conocía la duración que iba a conllevar cada una de las tareas del mismo, por lo que fue necesaria realizar una estimación del tiempo de estas. Planificamos reuniones cada semana para ir gestionando la evolución de la realización de las tareas. Finalmente, este formato de reuniones semanales se mantuvo hasta el final del proyecto ya que fue de gran utilidad para ver el incremento gradualmente y poder realizar el desarrollo en pequeños incrementos. De esto aprendimos la importancia de realizar una estimación de la duración de las tareas y a modificar esta si fuera necesario a lo largo del tiempo. También aprendimos la importancia de la comunicación con los miembros de desarrollo de un mismo equipo.
 * La implementación de las tareas comenzó algo más tarde de lo previsto debido al desconocimiento de la tecnología, en este caso Django. Aprendimos la utilización de un framework para la creación de webs y la gran variedad de opciones que ofrece este.
 * La integración entre grupos era algo que nos preocupaba desde un principio ya que nunca nos habíamos enfrentado a una situación similar. Hemos aprendido la importancia de la comunicación constante con otro grupo, ya que conocíamos la forma de trabajar de nuestros integrantes, pero hemos tenido que tratar de coordinarnos con personas que no estábamos acostumbrados a trabajar en conjunto.
 * Una vez más, reafirmamos nuestro conocimiento acerca de la utilización de GitHub, incluyendo nuevos aspectos que hemos aprendido en esta asignatura. También hemos vuelto a aprender la importancia de la buena utilización de una herramienta de gestión de código para llevar a cabo un proyecto que incluye procesos como la integración.
 * La utilización de un Sistema Operativo en parte desconocido para todos los miembros del grupo, la configuración inicial de este fue algo nuevo que fuimos capaces de superar todos los miembros del grupo. Esto nos aporta una visión que desconocíamos ya que todos estábamos acostumbrados a la utilización de un SO privativo y hemos descubierto que existen otras alternativas y que también aportan opciones de valor para nuestros proyectos.
 * El uso de Codacy nos dio una nueva manera de enfocar nuestro código. Además, tras cada implementación obteníamos seguridad por parte de la herramienta ya que teníamos una visión acerca de qué malas prácticas debíamos evitar a la hora de programar.
 * Trabajar de forma múltiple sobre un mismo PC por medio de LiveShare. No habíamos utilizado esta herramienta y ha facilitado mucho el trabajo por parejas evitando conflictos entre el código de los miembros de una misma tarea.
+
 
 Teniendo en cuenta todas estas lecciones aprendidas por nuestra parte, vamos a realizar nuestras propuestas de mejora para futuros proyectos de este tipo.
 
