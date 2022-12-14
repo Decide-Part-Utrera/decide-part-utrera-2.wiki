@@ -103,7 +103,7 @@ También se comprueba si los usuarios de la rama, ya están contenidos en dicha 
 
 En esta funcionalidad, es necesario que los miembros cuyo censo se quiera importar, existan previamente en el sistema. Para poder comprobar este sistema, habría que introducir los siguientes datos:
  * URL del servidor LDAP: _ldap.forumsys.com:389_
- * Nombre de usuario del servidor LDAP: _cn=read-only-admin,dc=example,dc=com_
+ * Nombre del dominio del servidor LDAP: _cn=read-only-admin,dc=example,dc=com_
  * Rama del servidor LDAP: _ou=mathematicians,dc=example,dc=com_
  * Contraseña del usuario: _password_
 
